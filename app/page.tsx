@@ -87,11 +87,13 @@ export default function DashboardPage() {
           Ragnarok Online — Existing Memes
         </h2>
         <p className="mt-1 max-w-xl text-sm text-muted">
-          None collected yet. The places this kind of content actually lives — Reddit, 9GAG, Facebook groups — either
-          block automated fetching or require a login, so nothing could be pulled in automatically without scraping
-          around those blocks, which this project won&rsquo;t do. If you come across good ones in groups you&rsquo;re
-          already in, send them over and they can be added here as references (kept private, not auto-posted
-          verbatim — they&rsquo;d be someone else&rsquo;s work, not ours).
+          None collected yet. The places this kind of content actually lives — Reddit, 9GAG, Pinterest, Facebook
+          groups — either block automated fetching, require a login, or render everything client-side with no static
+          image link to pull. A couple of old RO community forums that used to host meme threads (Midgard Community,
+          a Brazilian RO forum) turned out to have expired and now redirect to ad-parking pages, so those are dead
+          ends too. If you come across good ones in groups you&rsquo;re already in, send them over and they can be
+          added here as references (kept private, not auto-posted verbatim — they&rsquo;d be someone else&rsquo;s
+          work, not ours).
         </p>
       </section>
     </div>
