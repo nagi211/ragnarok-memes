@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { dayOfYearInManila, memeForDay } from "@/lib/memes";
-import { pollinationsImageUrl } from "@/lib/pollinations";
 
 const QUEUE_LENGTH = 7;
 
@@ -8,8 +7,7 @@ export default function DashboardPage() {
   const today = dayOfYearInManila();
   const queue = Array.from({ length: QUEUE_LENGTH }, (_, i) => {
     const day = today + i;
-    const meme = memeForDay(day);
-    return { day, meme, imageUrl: pollinationsImageUrl(meme.prompt, meme.seed, 512) };
+    return { day, meme: memeForDay(day) };
   });
 
   return (
@@ -29,7 +27,7 @@ export default function DashboardPage() {
       </header>
 
       <ul className="flex flex-col gap-4">
-        {queue.map(({ day, meme, imageUrl }, i) => (
+        {queue.map(({ day, meme }, i) => (
           <li
             key={day}
             className={`flex gap-4 rounded-2xl border p-4 ${
@@ -37,17 +35,7 @@ export default function DashboardPage() {
             }`}
           >
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-input">
-              {/* Pollinations' free tier is 1 image/45s per IP — loading all
-                  7 days' images at once would blow through that and get back
-                  its own rate-limit placeholder graphic instead of a real
-                  image, so only "today" (the one actually about to post)
-                  fetches a live preview. The rest just show the caption,
-                  which is what the queue preview is actually for. */}
-              {i === 0 ? (
-                <Image src={imageUrl} alt="" fill sizes="96px" className="object-cover" unoptimized />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-2xl text-muted">🗡️</div>
-              )}
+              <Image src={meme.image} alt="" fill sizes="96px" className="object-cover" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium uppercase tracking-wide text-accent-dim">

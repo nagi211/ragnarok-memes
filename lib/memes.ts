@@ -1,16 +1,26 @@
-// The meme pool — each entry is a Flux prompt (image.pollinations.ai, free
-// and keyless, see lib/pollinations.ts) paired with a caption. Cycles by day
-// of year, same pattern as Koino's own daily-bot-post VERSES/PHOTO_SEEDS pool.
-// Adding content means adding an entry here and redeploying — there's no
-// database and no editing UI, by design (see the dashboard at app/page.tsx,
-// which is read-only).
+// The meme pool — each entry pairs a caption with an image pre-generated
+// into public/memes/ (see scripts/generate_memes.py). Cycles by day of
+// year, same pattern as Koino's own daily-bot-post VERSES/PHOTO_SEEDS pool.
+//
+// Images are pre-generated, not fetched live at request time: Pollinations'
+// free tier is 1 image/45s per IP, which the dashboard and (worse) the
+// actual Facebook post would both intermittently hit, getting back
+// Pollinations' own "Free limit reached" placeholder graphic instead of
+// the real meme. `prompt` and `seed` are kept as the regeneration source —
+// re-run the script after editing them, matching this array's order
+// exactly (it maps straight to the generated filename's index).
+//
+// Adding content means adding an entry here, regenerating its image, and
+// redeploying — there's no database and no editing UI, by design (see the
+// dashboard at app/page.tsx, which is read-only).
 export type Meme = {
   prompt: string;
   caption: string;
   seed: number;
+  image: string;
 };
 
-export const MEMES: Meme[] = [
+const MEME_SOURCE: Omit<Meme, "image">[] = [
   {
     prompt:
       "digital painting, a Poring monster from Ragnarok Online crying tears of joy next to an exploding piggy bank full of zeny coins, whimsical game art style, soft lighting",
@@ -25,9 +35,9 @@ export const MEMES: Meme[] = [
   },
   {
     prompt:
-      "digital painting, a Novice character from Ragnarok Online standing confused in front of three different job changer NPCs, question marks above head, colorful game art style",
+      "a single confused Novice adventurer in simple white robes from Ragnarok Online, standing between two NPC job-change guildmasters in a Prontera guild hall, scratching head, one clear game-art illustration, no text, no logos",
     caption: "Picking your first job class be like 🤔\n\n'Swordsman or Mage? No wait, Archer. Actually—'\n\n#RagnarokOnline #RO",
-    seed: 1003,
+    seed: 7777,
   },
   {
     prompt:
@@ -84,6 +94,11 @@ export const MEMES: Meme[] = [
     seed: 1012,
   },
 ];
+
+export const MEMES: Meme[] = MEME_SOURCE.map((meme, i) => ({
+  ...meme,
+  image: `/memes/${String(i).padStart(2, "0")}.jpg`,
+}));
 
 // The bot's own day boundary is Manila time (UTC+8, no DST) — same
 // convention as Koino's daily-bot-post, so a cron firing right at the
