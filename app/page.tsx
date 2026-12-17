@@ -37,7 +37,17 @@ export default function DashboardPage() {
             }`}
           >
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-input">
-              <Image src={imageUrl} alt="" fill sizes="96px" className="object-cover" unoptimized />
+              {/* Pollinations' free tier is 1 image/45s per IP — loading all
+                  7 days' images at once would blow through that and get back
+                  its own rate-limit placeholder graphic instead of a real
+                  image, so only "today" (the one actually about to post)
+                  fetches a live preview. The rest just show the caption,
+                  which is what the queue preview is actually for. */}
+              {i === 0 ? (
+                <Image src={imageUrl} alt="" fill sizes="96px" className="object-cover" unoptimized />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-2xl text-muted">🗡️</div>
+              )}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium uppercase tracking-wide text-accent-dim">
