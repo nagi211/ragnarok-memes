@@ -1,0 +1,99 @@
+// The meme pool — each entry is a Flux prompt (image.pollinations.ai, free
+// and keyless, see lib/pollinations.ts) paired with a caption. Cycles by day
+// of year, same pattern as Koino's own daily-bot-post VERSES/PHOTO_SEEDS pool.
+// Adding content means adding an entry here and redeploying — there's no
+// database and no editing UI, by design (see the dashboard at app/page.tsx,
+// which is read-only).
+export type Meme = {
+  prompt: string;
+  caption: string;
+  seed: number;
+};
+
+export const MEMES: Meme[] = [
+  {
+    prompt:
+      "digital painting, a Poring monster from Ragnarok Online crying tears of joy next to an exploding piggy bank full of zeny coins, whimsical game art style, soft lighting",
+    caption: "Me after selling my last Poring card for 500k zeny 💰😭\n\n#RagnarokOnline #RO #PoringGang",
+    seed: 1001,
+  },
+  {
+    prompt:
+      "digital painting, a tired Swordsman character from Ragnarok Online sitting on the ground in Prontera leveling grinding, exhausted expression, warm fantasy RPG art style",
+    caption: "Day 47 of grinding Geographers for that one card.\n\nStill nothing. Still here. 🗡️😮‍💨\n\n#RagnarokOnline #ROPrivateServer",
+    seed: 1002,
+  },
+  {
+    prompt:
+      "digital painting, a Novice character from Ragnarok Online standing confused in front of three different job changer NPCs, question marks above head, colorful game art style",
+    caption: "Picking your first job class be like 🤔\n\n'Swordsman or Mage? No wait, Archer. Actually—'\n\n#RagnarokOnline #RO",
+    seed: 1003,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online Merchant character overflowing with a giant backpack of loot items, barely able to walk, comedic fantasy art style",
+    caption: "My inventory at 99/100 slots, refusing to sell a single Jellopy. 🎒😤\n\n#RagnarokOnline #RO #PackRat",
+    seed: 1004,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online Acolyte healing a party member mid-boss-fight while everyone else runs away, dramatic lighting, game art style",
+    caption: "The Priest who stayed. The Priest who always stays. 🙏✨\n\n#RagnarokOnline #RO #PriestLife",
+    seed: 1005,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online character staring in horror at a Mysterious Card drop that turns out to be useless, dramatic game art lighting",
+    caption: "3 hours farming MVP. Drop: a card nobody wants. 💀\n\n#RagnarokOnline #RO #RNGesus",
+    seed: 1006,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online Wizard casting a giant spell that accidentally hits their own party members, chaotic comedic fantasy scene",
+    caption: "Friendly fire in RO parties: a love story. ⚡😅\n\n#RagnarokOnline #RO #WizardProblems",
+    seed: 1007,
+  },
+  {
+    prompt:
+      "digital painting, a nostalgic Ragnarok Online scene of Prontera fountain plaza full of players trading and chatting, warm golden-hour fantasy art style",
+    caption: "Prontera fountain at peak hours. The real endgame content. 🏰💬\n\n#RagnarokOnline #RO #Nostalgia",
+    seed: 1008,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online character desperately clicking to avoid a Stone Curse status while a Mobile Orc throws rocks, panicked expression, game art style",
+    caption: "Stone Curse at 1% HP. My heart rate at 200bpm. 🪨💔\n\n#RagnarokOnline #RO #PvMStruggles",
+    seed: 1009,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online Alchemist surrounded by potion bottles creating one single useless item after hours of brewing, comedic fantasy art style",
+    caption: "Potion crafting: 2 hours of effort, 1 Blue Potion to show for it. 🧪😮‍💨\n\n#RagnarokOnline #RO #AlchemistLife",
+    seed: 1010,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online Sniper falcon companion proudly delivering a tiny useless item back, cozy whimsical game art style",
+    caption: "My Falcon fetching items like a loyal intern who's not quite ready for promotion. 🦅📦\n\n#RagnarokOnline #RO",
+    seed: 1011,
+  },
+  {
+    prompt:
+      "digital painting, a Ragnarok Online player character frozen in shock reading a guild chat argument over War of Emperium strategy, comedic dramatic lighting",
+    caption: "Guild chat during WoE scheduling: more chaotic than the siege itself. 🏯💥\n\n#RagnarokOnline #RO #WoE",
+    seed: 1012,
+  },
+];
+
+// The bot's own day boundary is Manila time (UTC+8, no DST) — same
+// convention as Koino's daily-bot-post, so a cron firing right at the
+// boundary doesn't pick "yesterday's" index.
+export function dayOfYearInManila(): number {
+  const manila = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const start = Date.UTC(manila.getUTCFullYear(), 0, 1);
+  return Math.floor((manila.getTime() - start) / 86400000);
+}
+
+export function memeForDay(day: number): Meme {
+  return MEMES[day % MEMES.length];
+}

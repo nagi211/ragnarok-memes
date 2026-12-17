@@ -1,0 +1,9 @@
+{
+  "regions": ["sin1"],
+  "crons": [
+    {
+      "path": "/api/daily-meme-post",
+      "schedule": "0 23 * * *"
+    }
+  ]
+}
