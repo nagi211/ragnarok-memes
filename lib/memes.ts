@@ -1,26 +1,30 @@
-// The meme pool — each entry pairs a caption with an image pre-generated
-// into public/memes/ (see scripts/generate_memes.py). Cycles by day of
-// year, same pattern as Koino's own daily-bot-post VERSES/PHOTO_SEEDS pool.
+// The meme pool — each entry pairs a caption with a pre-generated image in
+// public/memes/. Cycles by day of year, same pattern as Koino's own
+// daily-bot-post VERSES/PHOTO_SEEDS pool.
 //
-// Images are pre-generated, not fetched live at request time: Pollinations'
-// free tier is 1 image/45s per IP, which the dashboard and (worse) the
-// actual Facebook post would both intermittently hit, getting back
-// Pollinations' own "Free limit reached" placeholder graphic instead of
-// the real meme. `prompt` and `seed` are kept as the regeneration source —
-// re-run the script after editing them, matching this array's order
-// exactly (it maps straight to the generated filename's index).
+// Images are pre-generated, not fetched/composited live at request time:
+// Pollinations' free tier is 1 image/45s per IP, which the dashboard and
+// (worse) the actual Facebook post would both intermittently hit, getting
+// back Pollinations' own "Free limit reached" placeholder graphic instead
+// of the real meme.
 //
-// Adding content means adding an entry here, regenerating its image, and
-// redeploying — there's no database and no editing UI, by design (see the
-// dashboard at app/page.tsx, which is read-only).
-export type Meme = {
-  prompt: string;
-  caption: string;
-  seed: number;
-  image: string;
-};
+// Two kinds of source, both regenerable from what's recorded here:
+// - `prompt`/`seed` entries were AI-generated -- re-run
+//   scripts/generate_memes.py after editing them, matching this array's
+//   order (it maps straight to the generated filename's index).
+// - `template` entries are classic meme-template formats with Impact text
+//   composited on via scripts/compose_template_memes.py (that script's
+//   own TEMPLATE_MEMES list is the actual source of truth for the text/
+//   template choice -- the `template` field here is just a label).
+//
+// Adding content means adding an entry here, generating its image with
+// whichever script fits, and redeploying — there's no database and no
+// editing UI, by design (see the dashboard at app/page.tsx, which is
+// read-only).
+type MemeSource = { prompt: string; seed: number } | { template: string };
+export type Meme = MemeSource & { caption: string; image: string };
 
-const MEME_SOURCE: Omit<Meme, "image">[] = [
+const MEME_SOURCE: (MemeSource & { caption: string })[] = [
   {
     prompt:
       "digital painting, a Poring monster from Ragnarok Online crying tears of joy next to an exploding piggy bank full of zeny coins, whimsical game art style, soft lighting",
@@ -93,35 +97,30 @@ const MEME_SOURCE: Omit<Meme, "image">[] = [
     caption: "Guild chat during WoE scheduling: more chaotic than the siege itself. 🏯💥\n\n#RagnarokOnline #RO #WoE",
     seed: 1012,
   },
-  // The next 4 are original art inspired by real, well-loved community
-  // jokes the user found (screenshots of other people's Reddit posts) —
-  // the jokes themselves aren't anyone's copyrighted expression, only the
-  // specific art/photos in those screenshots were, so these are freshly
-  // generated rather than reproducing those images.
+  // The next 4 are classic meme-template formats (text composited via
+  // scripts/compose_template_memes.py), inspired by real, well-loved
+  // community jokes the user found as screenshots of other people's
+  // Reddit posts. The jokes themselves aren't anyone's copyrighted
+  // expression, only the specific art/photos in those screenshots were —
+  // an AI-generated first attempt at these didn't land well either (too
+  // generic, didn't read as the joke), so these use recognizable template
+  // formats instead, same ones in the Meme Template Library.
   {
-    prompt:
-      "digital painting, a huge muscular green monster hero looking surprised and confused after accidentally punching a tiny harmless pink slime creature that barely reacts, standing in a forest clearing, comedic scale contrast, dramatic lighting, no text, no logos",
+    template: "is-this-a-pigeon.jpg",
     caption:
       "When you queue up expecting giants and gods, and end up grinding Porings instead 😅\n\nWrong Ragnarok, my friend.\n\n#RagnarokOnline #RO #WrongRagnarok",
-    seed: 2005,
   },
   {
-    prompt:
-      "cinematic photo, a person sitting at a computer late at night playing an MMORPG, the monitor glowing with a fantasy game interface, warm desk lamp light, focused expression, no text, no logos",
+    template: "waiting-skeleton.jpg",
     caption: "Me in 2010: 'I'll just play this for a few months.'\n\nMe now: still logging in every day. 😭\n\n#RagnarokOnline #RO #14YearsLater",
-    seed: 2002,
   },
   {
-    prompt:
-      "digital painting, a white-robed Acolyte from Ragnarok Online casting a glowing detection spell, surrounded by a bright magical halo of light, standing in a misty desert area, game art style",
+    template: "change-my-mind.jpg",
     caption: "'Ruwach mo nga diyan' is still part of our everyday vocabulary and nobody can convince us otherwise 💬✨\n\n#RagnarokOnline #RO #RuwachMoNga",
-    seed: 2003,
   },
   {
-    prompt:
-      "digital painting, a lean wiry bald Monk character from Ragnarok Online in flowing orange robes, flexing surprisingly powerful muscular arms, confident pose, comedic fantasy game art style",
+    template: "buff-doge-vs-cheems.png",
     caption: "99 STR Monks after skipping every meal but never skipping a single training session 💪\n\n#RagnarokOnline #RO #MonkGains",
-    seed: 2004,
   },
 ];
 
