@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { dayOfYearInManila, memeForDay } from "@/lib/memes";
-import { TEMPLATE_LIBRARY } from "@/lib/library";
+import { RAGNAROK_LIBRARY, TEMPLATE_LIBRARY } from "@/lib/library";
+
+const KIND_LABEL: Record<(typeof RAGNAROK_LIBRARY)[number]["kind"], string> = {
+  meme: "Meme",
+  sticker: "Sticker",
+  clip: "Gameplay clip",
+};
 
 const QUEUE_LENGTH = 7;
 
@@ -87,13 +93,42 @@ export default function DashboardPage() {
           Ragnarok Online — Existing Memes
         </h2>
         <p className="mt-1 max-w-xl text-sm text-muted">
-          None collected yet. The places this kind of content actually lives — Reddit, 9GAG, Pinterest, Facebook
-          groups — either block automated fetching, require a login, or render everything client-side with no static
-          image link to pull. A couple of old RO community forums that used to host meme threads (Midgard Community,
-          a Brazilian RO forum) turned out to have expired and now redirect to ad-parking pages, so those are dead
-          ends too. If you come across good ones in groups you&rsquo;re already in, send them over and they can be
-          added here as references (kept private, not auto-posted verbatim — they&rsquo;d be someone else&rsquo;s
-          work, not ours).
+          {RAGNAROK_LIBRARY.length} hand-checked finds from Tenor&rsquo;s public GIF search, verified one by one to
+          actually be about the MMORPG — not Thor or God of War, which is what plain &ldquo;ragnarok&rdquo; searches
+          mostly return. Reference only: these are someone else&rsquo;s work (community-made jokes and game art), not
+          auto-posted verbatim by the daily cron.
+        </p>
+
+        <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+          {RAGNAROK_LIBRARY.map((item) => (
+            <a
+              key={item.file}
+              href={item.source}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col gap-1.5"
+            >
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-input">
+                {/* eslint-disable-next-line @next/next/no-img-element -- next/image's
+                    optimizer rasterizes animated GIFs to a static frame; a plain
+                    <img> keeps them actually animated. */}
+                <img src={item.file} alt={item.name} className="h-full w-full object-cover transition group-hover:opacity-80" />
+                <span className="absolute left-1 top-1 rounded bg-background/80 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-accent">
+                  {KIND_LABEL[item.kind]}
+                </span>
+              </div>
+              <p className="truncate text-xs text-muted group-hover:text-foreground">{item.name}</p>
+            </a>
+          ))}
+        </div>
+
+        <p className="mt-4 max-w-xl text-sm text-muted">
+          Still worth checking yourself:{" "}
+          <a href="https://www.reddit.com/r/RagnarokOnline/top/?t=all" target="_blank" rel="noreferrer" className="text-accent-dim hover:text-accent">
+            r/RagnarokOnline
+          </a>{" "}
+          and Facebook groups you&rsquo;re already in — both are places I can&rsquo;t fetch from at all, not just
+          places that mix in unrelated &ldquo;Ragnarok&rdquo; results.
         </p>
       </section>
     </div>
