@@ -8,7 +8,7 @@
 // back Pollinations' own "Free limit reached" placeholder graphic instead
 // of the real meme.
 //
-// Two kinds of source, both regenerable from what's recorded here:
+// Three kinds of source, all regenerable from what's recorded here:
 // - `prompt`/`seed` entries were AI-generated -- re-run
 //   scripts/generate_memes.py after editing them, matching this array's
 //   order (it maps straight to the generated filename's index).
@@ -16,12 +16,18 @@
 //   composited on via scripts/compose_template_memes.py (that script's
 //   own TEMPLATE_MEMES list is the actual source of truth for the text/
 //   template choice -- the `template` field here is just a label).
+// - `source` entries are real cropped photos (public/library/sources/,
+//   Impact text composited the same way) -- started as screenshots of
+//   other people's Reddit posts, cropped down to just the underlying
+//   photo with Reddit's own title/tag UI removed. The jokes/captions
+//   layered on are original, not a copy of anyone's specific finished
+//   meme post.
 //
 // Adding content means adding an entry here, generating its image with
 // whichever script fits, and redeploying — there's no database and no
 // editing UI, by design (see the dashboard at app/page.tsx, which is
 // read-only).
-type MemeSource = { prompt: string; seed: number } | { template: string };
+type MemeSource = { prompt: string; seed: number } | { template: string } | { source: string };
 export type Meme = MemeSource & { caption: string; image: string };
 
 const MEME_SOURCE: (MemeSource & { caption: string })[] = [
@@ -97,14 +103,13 @@ const MEME_SOURCE: (MemeSource & { caption: string })[] = [
     caption: "Guild chat during WoE scheduling: more chaotic than the siege itself. 🏯💥\n\n#RagnarokOnline #RO #WoE",
     seed: 1012,
   },
-  // The next 4 are classic meme-template formats (text composited via
-  // scripts/compose_template_memes.py), inspired by real, well-loved
-  // community jokes the user found as screenshots of other people's
-  // Reddit posts. The jokes themselves aren't anyone's copyrighted
-  // expression, only the specific art/photos in those screenshots were —
-  // an AI-generated first attempt at these didn't land well either (too
-  // generic, didn't read as the joke), so these use recognizable template
-  // formats instead, same ones in the Meme Template Library.
+  // Inspired by real, well-loved community jokes the user found as
+  // screenshots of other people's Reddit posts. The jokes themselves
+  // aren't anyone's copyrighted expression, only the specific art/photos
+  // in those screenshots were — an AI-generated first attempt at these
+  // didn't land well (too generic, didn't read as the joke), so these use
+  // recognizable template formats instead, same ones in the Meme Template
+  // Library.
   {
     template: "is-this-a-pigeon.jpg",
     caption:
@@ -114,13 +119,27 @@ const MEME_SOURCE: (MemeSource & { caption: string })[] = [
     template: "waiting-skeleton.jpg",
     caption: "Me in 2010: 'I'll just play this for a few months.'\n\nMe now: still logging in every day. 😭\n\n#RagnarokOnline #RO #14YearsLater",
   },
+  // These two use the user's own found photos instead of a generic
+  // template (cropped down to just the real photo, Reddit's title/tag UI
+  // removed) -- a better fit than a template for jokes this specific.
   {
-    template: "change-my-mind.jpg",
+    source: "ruwach-slang.jpg",
     caption: "'Ruwach mo nga diyan' is still part of our everyday vocabulary and nobody can convince us otherwise 💬✨\n\n#RagnarokOnline #RO #RuwachMoNga",
   },
   {
-    template: "buff-doge-vs-cheems.png",
+    source: "monk-99str.jpg",
     caption: "99 STR Monks after skipping every meal but never skipping a single training session 💪\n\n#RagnarokOnline #RO #MonkGains",
+  },
+  // Pure nostalgia, not jokes -- the user's own found photos, used mostly
+  // as-is (cropped out of Reddit's UI chrome) since they already carry
+  // their own story.
+  {
+    source: "crt-nostalgia.jpg",
+    caption: "Some of us peaked in 2005 and we're at peace with it. 🖥️💚\n\n#RagnarokOnline #RO #Nostalgia #CRTGaming",
+  },
+  {
+    source: "strategy-guide.jpg",
+    caption: "Dog-eared, coffee-stained, and somehow still more reliable than half the wikis today. 📖✨\n\n#RagnarokOnline #RO #Nostalgia #StrategyGuide",
   },
 ];
 

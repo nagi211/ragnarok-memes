@@ -41,9 +41,14 @@ export default function DashboardPage() {
               i === 0 ? "border-accent-dim bg-card" : "border-border bg-card/60"
             }`}
           >
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-input">
+            <a
+              href={meme.image}
+              target="_blank"
+              rel="noreferrer"
+              className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-input transition hover:opacity-80"
+            >
               <Image src={meme.image} alt="" fill sizes="96px" className="object-cover" />
-            </div>
+            </a>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium uppercase tracking-wide text-accent-dim">
                 {i === 0 ? "Posting today" : `In ${i} day${i > 1 ? "s" : ""}`}

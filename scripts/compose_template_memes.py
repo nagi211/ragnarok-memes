@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Composites classic Impact-font meme text onto chosen blank templates from
-public/library/templates/, for jokes/nostalgia where a recognizable meme
-*format* fits better than a freshly generated scene (see TEMPLATE_MEMES
-below -- these replace the 4 AI-generated images at public/memes/12-15.jpg
-that didn't land well).
+Composites classic Impact-font meme text onto either a blank template
+(public/library/templates/) or a real cropped photo
+(public/library/sources/), for jokes/nostalgia where a recognizable meme
+format -- or an authentic real photo -- fits better than a freshly
+generated scene (see TEMPLATE_MEMES below).
 
 Templates are reused formats (Imgflip's own public template API, meant for
-this), but final output is this project's own composite -- not a copy of
-anyone's specific finished meme.
+this). The photo sources started as screenshots of other people's Reddit
+posts, cropped down to just the underlying real photo/screenshot (Reddit's
+own title/tag UI removed) -- the jokes/captions are original, not a copy
+of anyone's specific finished meme post.
 
 Usage: python3 scripts/compose_template_memes.py
 """
@@ -18,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = ROOT / "public" / "library" / "templates"
+SOURCES_DIR = ROOT / "public" / "library" / "sources"
 OUT_DIR = ROOT / "public" / "memes"
 
 FONT_PATH = "/System/Library/Fonts/Supplemental/Impact.ttf"
@@ -134,6 +137,35 @@ def buff_cheems_meme(buff_label: str, cheems_label: str, out_file: str):
     print(f"saved {out_file}")
 
 
+def photo_meme(source_file: str, top: str, bottom: str, out_file: str):
+    """Same top/bottom Impact-text treatment as top_bottom_meme, but over a
+    real cropped photo in SOURCES_DIR (already had Reddit UI chrome cropped
+    out -- see public/library/sources/) instead of a blank template."""
+    img = Image.open(SOURCES_DIR / source_file).convert("RGB")
+    draw = ImageDraw.Draw(img)
+    w, h = img.size
+    pad = int(w * 0.04)
+    max_text_width = w - 2 * pad
+
+    if top:
+        font, lines = fit_wrapped(top.upper(), max_text_width, int(h * 0.16), int(h * 0.08))
+        y = int(h * 0.03)
+        for line in lines:
+            draw_impact_text(draw, (w / 2, y), line, font, anchor="ma")
+            y += int(font.size * 1.15)
+
+    if bottom:
+        font, lines = fit_wrapped(bottom.upper(), max_text_width, int(h * 0.16), int(h * 0.08))
+        total_h = len(lines) * int(font.size * 1.15)
+        y = h - int(h * 0.03) - total_h
+        for line in lines:
+            draw_impact_text(draw, (w / 2, y), line, font, anchor="ma")
+            y += int(font.size * 1.15)
+
+    img.save(OUT_DIR / out_file, "JPEG", quality=92)
+    print(f"saved {out_file}")
+
+
 TEMPLATE_MEMES = [
     {
         "kind": "top_bottom",
@@ -150,15 +182,32 @@ TEMPLATE_MEMES = [
         "out": "13.jpg",
     },
     {
-        "kind": "change_my_mind",
-        "claim": "\"ruwach mo nga diyan\" is a valid life philosophy.",
+        "kind": "photo",
+        "source": "ruwach-slang.jpg",
+        "top": "",
+        "bottom": "ruwach mo nga diyan",
         "out": "14.jpg",
     },
     {
-        "kind": "buff_cheems",
-        "buff": "99 str monk after skipping every meal",
-        "cheems": "any other build after a full buffet",
+        "kind": "photo",
+        "source": "monk-99str.jpg",
+        "top": "what a 99 str monk",
+        "bottom": "actually looks like",
         "out": "15.jpg",
+    },
+    {
+        "kind": "photo",
+        "source": "crt-nostalgia.jpg",
+        "top": "partying like it's 2005",
+        "bottom": "",
+        "out": "16.jpg",
+    },
+    {
+        "kind": "photo",
+        "source": "strategy-guide.jpg",
+        "top": "",
+        "bottom": "before youtube guides, we had this",
+        "out": "17.jpg",
     },
 ]
 
@@ -171,6 +220,8 @@ def main():
             change_my_mind_meme(entry["claim"], entry["out"])
         elif entry["kind"] == "buff_cheems":
             buff_cheems_meme(entry["buff"], entry["cheems"], entry["out"])
+        elif entry["kind"] == "photo":
+            photo_meme(entry["source"], entry["top"], entry["bottom"], entry["out"])
 
 
 if __name__ == "__main__":
