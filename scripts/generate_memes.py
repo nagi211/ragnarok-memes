@@ -38,11 +38,21 @@ MEMES = [
     "digital painting, a Ragnarok Online Alchemist surrounded by potion bottles creating one single useless item after hours of brewing, comedic fantasy art style",
     "digital painting, a Ragnarok Online Sniper falcon companion proudly delivering a tiny useless item back, cozy whimsical game art style",
     "digital painting, a Ragnarok Online player character frozen in shock reading a guild chat argument over War of Emperium strategy, comedic dramatic lighting",
+    # Original art inspired by real community jokes the user found as
+    # screenshots of other people's Reddit posts -- generated fresh rather
+    # than reproducing those specific images. The first version of this
+    # prompt asked for a 2-panel comic layout and came back garbled with
+    # unreadable fake text; the model handles a single clean scene far
+    # better than multi-panel layouts, same lesson as index 2 above.
+    "digital painting, a huge muscular green monster hero looking surprised and confused after accidentally punching a tiny harmless pink slime creature that barely reacts, standing in a forest clearing, comedic scale contrast, dramatic lighting, no text, no logos",
+    "cinematic photo, a person sitting at a computer late at night playing an MMORPG, the monitor glowing with a fantasy game interface, warm desk lamp light, focused expression, no text, no logos",
+    "digital painting, a white-robed Acolyte from Ragnarok Online casting a glowing detection spell, surrounded by a bright magical halo of light, standing in a misty desert area, game art style",
+    "digital painting, a lean wiry bald Monk character from Ragnarok Online in flowing orange robes, flexing surprisingly powerful muscular arms, confident pose, comedic fantasy game art style",
 ]
 # Must mirror lib/memes.ts seeds exactly -- index 2 is 7777, not
 # 1003, because the original prompt there produced an off-theme result
 # (generic anime women, unrelated to the prompt) and was replaced.
-SEEDS = [1001, 1002, 7777, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012]
+SEEDS = [1001, 1002, 7777, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 2005, 2002, 2003, 2004]
 
 SIZE = 1024
 

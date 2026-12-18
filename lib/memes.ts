@@ -93,6 +93,36 @@ const MEME_SOURCE: Omit<Meme, "image">[] = [
     caption: "Guild chat during WoE scheduling: more chaotic than the siege itself. 🏯💥\n\n#RagnarokOnline #RO #WoE",
     seed: 1012,
   },
+  // The next 4 are original art inspired by real, well-loved community
+  // jokes the user found (screenshots of other people's Reddit posts) —
+  // the jokes themselves aren't anyone's copyrighted expression, only the
+  // specific art/photos in those screenshots were, so these are freshly
+  // generated rather than reproducing those images.
+  {
+    prompt:
+      "digital painting, a huge muscular green monster hero looking surprised and confused after accidentally punching a tiny harmless pink slime creature that barely reacts, standing in a forest clearing, comedic scale contrast, dramatic lighting, no text, no logos",
+    caption:
+      "When you queue up expecting giants and gods, and end up grinding Porings instead 😅\n\nWrong Ragnarok, my friend.\n\n#RagnarokOnline #RO #WrongRagnarok",
+    seed: 2005,
+  },
+  {
+    prompt:
+      "cinematic photo, a person sitting at a computer late at night playing an MMORPG, the monitor glowing with a fantasy game interface, warm desk lamp light, focused expression, no text, no logos",
+    caption: "Me in 2010: 'I'll just play this for a few months.'\n\nMe now: still logging in every day. 😭\n\n#RagnarokOnline #RO #14YearsLater",
+    seed: 2002,
+  },
+  {
+    prompt:
+      "digital painting, a white-robed Acolyte from Ragnarok Online casting a glowing detection spell, surrounded by a bright magical halo of light, standing in a misty desert area, game art style",
+    caption: "'Ruwach mo nga diyan' is still part of our everyday vocabulary and nobody can convince us otherwise 💬✨\n\n#RagnarokOnline #RO #RuwachMoNga",
+    seed: 2003,
+  },
+  {
+    prompt:
+      "digital painting, a lean wiry bald Monk character from Ragnarok Online in flowing orange robes, flexing surprisingly powerful muscular arms, confident pose, comedic fantasy game art style",
+    caption: "99 STR Monks after skipping every meal but never skipping a single training session 💪\n\n#RagnarokOnline #RO #MonkGains",
+    seed: 2004,
+  },
 ];
 
 export const MEMES: Meme[] = MEME_SOURCE.map((meme, i) => ({
