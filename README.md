@@ -7,22 +7,20 @@ Page/account, no database.
 
 ## How it works
 
-- `lib/memes.ts` holds the content pool — caption + pre-generated image
-  pairs, cycled by day of year. Adding content means adding an entry,
-  regenerating its image (see below), and redeploying; there's no admin UI
-  or database.
-- `public/memes/*.jpg` are the actual images, generated once ahead of time
-  by `scripts/generate_memes.py` (Pollinations' free, keyless endpoint) and
-  served as static files — **not** fetched live at request time.
-  Pollinations' free tier is 1 image/45s per IP; calling it live on every
-  dashboard load or cron run intermittently returned its own "Free limit
-  reached" placeholder graphic instead of a real image, which would have
-  shown up as the actual Facebook post too. Images carry Pollinations' own
-  small watermark in the corner (unremoved — a patch attempt looked worse
-  than the watermark itself on this painterly art style). Re-run the
-  script (`python3 scripts/generate_memes.py`, no dependencies beyond the
-  standard library) after editing the prompts in that script to match
-  `lib/memes.ts`.
+- `lib/memes.ts` holds the content pool — caption + pre-made image pairs
+  (an explicit `file` per entry, not derived from array position), cycled
+  by day of year. Adding content means adding an entry, generating its
+  image (see below), and redeploying; there's no admin UI or database.
+- `public/memes/*.jpg` are the actual images, served as static files —
+  **not** fetched/composited live at request time. All of them are either
+  a classic meme template or a real cropped photo/screenshot with Impact
+  text composited on via `scripts/compose_template_memes.py` (blanks come
+  from `public/library/templates/`, real photos from
+  `public/library/sources/`). An earlier AI-generated batch (Pollinations'
+  free Flux-labeled endpoint) didn't land with the user and was dropped
+  entirely — Pollinations' free tier's own rate limit (1 image/45s per IP)
+  was also a problem for live generation specifically, separate from why
+  it was dropped.
 - `app/api/daily-meme-post/route.ts` is a Vercel Cron target (see
   `vercel.json`) that picks the day's meme and POSTs `{ imageUrl, caption }`
   (an absolute URL to the static file) to a Make.com webhook.
