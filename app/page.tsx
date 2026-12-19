@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { dayOfYearInManila, memeForDay } from "@/lib/memes";
+import Link from "next/link";
+import { dayOfYearInManila, MEMES, memeForDay } from "@/lib/memes";
 import { RAGNAROK_LIBRARY, TEMPLATE_LIBRARY } from "@/lib/library";
 
 const KIND_LABEL: Record<(typeof RAGNAROK_LIBRARY)[number]["kind"], string> = {
@@ -8,14 +9,22 @@ const KIND_LABEL: Record<(typeof RAGNAROK_LIBRARY)[number]["kind"], string> = {
   clip: "Gameplay clip",
 };
 
-const QUEUE_LENGTH = 7;
+const PAGE_SIZE = 7;
 
-export default function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const { page: pageParam } = await searchParams;
+  const totalPages = Math.max(1, Math.ceil(MEMES.length / PAGE_SIZE));
+  const page = Math.min(totalPages, Math.max(1, Number(pageParam) || 1));
+
   const today = dayOfYearInManila();
-  const queue = Array.from({ length: QUEUE_LENGTH }, (_, i) => {
+  // The full pool, in actual posting order starting from today -- not
+  // just a short lookahead, so the whole queue can be paginated through
+  // rather than only previewing the next few days.
+  const fullQueue = Array.from({ length: MEMES.length }, (_, i) => {
     const day = today + i;
-    return { day, meme: memeForDay(day) };
+    return { day, offset: i, meme: memeForDay(day) };
   });
+  const queue = fullQueue.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <div className="mx-auto min-h-screen max-w-3xl px-4 py-10 sm:px-8">
@@ -23,7 +32,8 @@ export default function DashboardPage() {
         <div>
           <h1 className="font-display text-2xl font-bold tracking-wide text-accent">Ragnarok Memes</h1>
           <p className="mt-1 text-sm text-muted">
-            Upcoming queue — posts automatically, once a day, to the Facebook Page.
+            {MEMES.length}-post queue — posts automatically, once a day, to the Facebook Page. Page {page} of{" "}
+            {totalPages}.
           </p>
         </div>
         <form action="/api/logout" method="post">
@@ -34,11 +44,11 @@ export default function DashboardPage() {
       </header>
 
       <ul className="flex flex-col gap-4">
-        {queue.map(({ day, meme }, i) => (
+        {queue.map(({ day, offset, meme }) => (
           <li
             key={day}
             className={`flex gap-4 rounded-2xl border p-4 ${
-              i === 0 ? "border-accent-dim bg-card" : "border-border bg-card/60"
+              offset === 0 ? "border-accent-dim bg-card" : "border-border bg-card/60"
             }`}
           >
             <a
@@ -51,13 +61,33 @@ export default function DashboardPage() {
             </a>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium uppercase tracking-wide text-accent-dim">
-                {i === 0 ? "Posting today" : `In ${i} day${i > 1 ? "s" : ""}`}
+                {offset === 0 ? "Posting today" : `In ${offset} day${offset > 1 ? "s" : ""}`}
               </p>
               <p className="mt-1 whitespace-pre-line text-sm text-foreground">{meme.caption}</p>
             </div>
           </li>
         ))}
       </ul>
+
+      <nav className="mt-6 flex items-center justify-center gap-4 text-sm">
+        <Link
+          href={`/?page=${Math.max(1, page - 1)}`}
+          aria-disabled={page === 1}
+          className={page === 1 ? "pointer-events-none text-muted/40" : "text-accent-dim hover:text-accent"}
+        >
+          ← Prev
+        </Link>
+        <span className="text-muted">
+          {page} / {totalPages}
+        </span>
+        <Link
+          href={`/?page=${Math.min(totalPages, page + 1)}`}
+          aria-disabled={page === totalPages}
+          className={page === totalPages ? "pointer-events-none text-muted/40" : "text-accent-dim hover:text-accent"}
+        >
+          Next →
+        </Link>
+      </nav>
 
       <p className="mt-8 text-xs text-muted">
         Read-only — the queue is defined in code (lib/memes.ts). Adding or changing memes means editing that file and
