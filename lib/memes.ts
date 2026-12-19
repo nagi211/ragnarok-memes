@@ -102,6 +102,31 @@ const MEME_SOURCE: (MemeSource & { caption: string; file: string })[] = [
     file: "21.jpg",
     caption: "Cosmetic over comfort, always. 🔥👑\n\n#RagnarokOnline #RO #IfritSet",
   },
+  {
+    source: "hunter-chibi.jpg",
+    file: "22.jpg",
+    caption: "Hunter era: bow bigger than the character, confidence bigger than the bow. 🏹✨\n\n#RagnarokOnline #RO #HunterClass",
+  },
+  {
+    source: "highpriest-pets.jpg",
+    file: "23.jpg",
+    caption: "High Priest flex: a glowing buff circle and two of the cutest companions in the game. 😇🦄\n\n#RagnarokOnline #RO #HighPriest",
+  },
+  {
+    source: "alpaca-mount.jpg",
+    file: "24.jpg",
+    caption: "Still the comfiest mount in the entire game, don't @ me. 🦙💛\n\n#RagnarokOnline #RO #AlpacaMount",
+  },
+  {
+    source: "knight-portrait.jpg",
+    file: "25.jpg",
+    caption: "Knight lore: shiny armor, family crest, main character energy. ⚔️🛡️\n\n#RagnarokOnline #RO #KnightClass",
+  },
+  {
+    source: "babypriest-cat.jpg",
+    file: "26.jpg",
+    caption: "Baby classes: all the firepower, none of the height. 👶✨\n\n#RagnarokOnline #RO #BabyClass",
+  },
 ];
 
 export const MEMES: Meme[] = MEME_SOURCE.map((meme) => ({
